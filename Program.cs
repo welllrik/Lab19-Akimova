@@ -1,24 +1,32 @@
-﻿string text = "Код 2026";
+﻿Console.WriteLine(">>> Анализ строки <<<");
+Console.WriteLine();
 
-foreach (char symbol in text)
+Console.Write("Введите строку: ");
+string text = Console.ReadLine() ?? "";
+
+Console.WriteLine();
+Console.WriteLine($"Исходная строка: [{text}]");
+Console.WriteLine($"Длина: {text.Length}");
+Console.WriteLine($"Букв: {CountLetters(text)}");
+Console.WriteLine($"Цифр: {CountDigits(text)}");
+Console.WriteLine($"Пробелов: {CountCharacter(text, ' ')}");
+Console.WriteLine($"Слов: {CountWords(text)}");
+Console.WriteLine();
+Console.WriteLine($"Без пробелов по краям: [{text.Trim()}]");
+Console.WriteLine($"Верхний регистр: [{text.ToUpper()}]");
+Console.WriteLine($"Замена пробелов: [{text.Replace(' ', '_')}]");
+
+Console.Write("Введите один символ для поиска: ");
+char target = Convert.ToChar(Console.ReadLine());
+
+if (FindCharacterIndex(text, target) == -1)
 {
-    Console.WriteLine(symbol);
+    Console.WriteLine("Символ не найден");
 }
-
-for (int i = 0; i < text.Length; i++)
+else
 {
-    Console.WriteLine($"{i}: {text[i]}");
+    Console.WriteLine($"Первый индекс: {FindCharacterIndex(text, target)}");
 }
-
-Console.WriteLine(CountCharacter("мама", 'м'));
-Console.WriteLine(CountCharacter("Код 2026", ' '));
-Console.WriteLine(CountCharacter("", 'а'));
-Console.WriteLine(CountDigits("Код 2026!"));
-Console.WriteLine(CountLetters("Код 2026!"));
-Console.WriteLine(FindCharacterIndex("banana", 'a'));
-Console.WriteLine(FindCharacterIndex("banana", 'b'));
-Console.WriteLine(FindCharacterIndex("banana", 'z'));
-Console.WriteLine(FindCharacterIndex("", 'a'));
 
 int CountCharacter(string text, char target)
 {
@@ -76,4 +84,10 @@ int FindCharacterIndex(string text, char target)
     }
 
     return -1;
+}
+
+int CountWords(string text)
+{
+    string[] words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    return words.Length;
 }
