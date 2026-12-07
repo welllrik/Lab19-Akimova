@@ -81,4 +81,5 @@
 - Регистр учитывается: поиск `А` в «привет, Арина» даёт индекс 8
   (заглавная), строчная `а` дала бы индекс 12.
 
-Скриншот работы программы: C:\Users\Mvideo\Documents\Lab19-Akimova\img\img\result-Akimova..png
+Скриншот работы программы: <img width="638" height="665" alt="image" src="https://github.com/user-attachments/assets/372f2fed-a68d-467b-9c1b-6402e223bda1" />
+
