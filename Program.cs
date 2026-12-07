@@ -11,6 +11,8 @@ Console.WriteLine($"Букв: {CountLetters(text)}");
 Console.WriteLine($"Цифр: {CountDigits(text)}");
 Console.WriteLine($"Пробелов: {CountCharacter(text, ' ')}");
 Console.WriteLine($"Слов: {CountWords(text)}");
+Console.WriteLine($"Гласных: {CountVowels(text)}");
+Console.WriteLine($"Слова в обратном порядке: [{ReverseWords(text)}]");
 Console.WriteLine();
 Console.WriteLine($"Без пробелов по краям: [{text.Trim()}]");
 Console.WriteLine($"Верхний регистр: [{text.ToUpper()}]");
@@ -91,4 +93,38 @@ int CountWords(string text)
 {
     string[] words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
     return words.Length;
+}
+
+int CountVowels(string text)
+{
+    string vowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯ";
+    int count = 0;
+
+    foreach (char symbol in text)
+    {
+        if (vowels.Contains(symbol))
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+string ReverseWords(string text)
+{
+    string[] words = text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+    string result = "";
+
+    for (int i = words.Length - 1; i >= 0; i--)
+    {
+        result += words[i];
+
+        if (i > 0)
+        {
+            result += " ";
+        }
+    }
+
+    return result;
 }
