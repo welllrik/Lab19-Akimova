@@ -17,7 +17,8 @@ Console.WriteLine($"Верхний регистр: [{text.ToUpper()}]");
 Console.WriteLine($"Замена пробелов: [{text.Replace(' ', '_')}]");
 
 Console.Write("Введите один символ для поиска: ");
-char target = Convert.ToChar(Console.ReadLine());
+string symbolInput = Console.ReadLine() ?? "";
+char target = symbolInput.Length > 0 ? symbolInput[0] : '\0';
 
 if (FindCharacterIndex(text, target) == -1)
 {
